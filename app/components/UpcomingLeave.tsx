@@ -13,10 +13,10 @@ export default function UpcomingLeave() {
   };
 
   return (
-    <div className="bg-white dark:bg-gray-800 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 p-8">
-      <div className="flex items-center justify-between mb-6">
-        <h3 className="text-xl font-bold text-gray-900 dark:text-white">Upcoming Leave</h3>
-        <span className="text-2xl">📅</span>
+    <div className="rounded-2xl bg-white/50 dark:bg-gray-800/50 backdrop-blur-xl border border-gray-200/50 dark:border-gray-700/50 shadow-2xl p-8 hover:shadow-3xl transition-all duration-500">
+      <div className="flex items-center justify-between mb-8">
+        <h3 className="text-2xl font-black text-gray-950 dark:text-white tracking-tight">Upcoming Leave</h3>
+        <span className="text-3xl drop-shadow-lg">📅</span>
       </div>
       <div className="space-y-3">
         {upcomingLeaves.map((leave, index) => (

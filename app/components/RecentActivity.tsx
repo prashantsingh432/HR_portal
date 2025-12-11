@@ -18,10 +18,10 @@ export default function RecentActivity() {
   };
 
   return (
-    <div className="bg-white dark:bg-gray-800 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 p-8">
-      <div className="flex items-center justify-between mb-6">
-        <h3 className="text-xl font-bold text-gray-900 dark:text-white">Recent Activity</h3>
-        <button className="text-xs px-3 py-1 bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 rounded-full font-medium hover:bg-blue-200 dark:hover:bg-blue-900/50 transition-colors">
+    <div className="rounded-2xl bg-white/50 dark:bg-gray-800/50 backdrop-blur-xl border border-gray-200/50 dark:border-gray-700/50 shadow-2xl p-8 hover:shadow-3xl transition-all duration-500">
+      <div className="flex items-center justify-between mb-8">
+        <h3 className="text-2xl font-black text-gray-950 dark:text-white tracking-tight">Recent Activity</h3>
+        <button className="text-xs px-4 py-2 bg-gradient-to-r from-blue-600 to-blue-500 text-white rounded-full font-black uppercase tracking-widest shadow-lg shadow-blue-500/30 hover:shadow-2xl hover:shadow-blue-500/50 hover:scale-110 transition-all duration-300">
           View All
         </button>
       </div>

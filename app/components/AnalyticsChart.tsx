@@ -18,8 +18,8 @@ export default function AnalyticsChart() {
   const maxEmployees = Math.max(...departmentData.map(d => d.employees));
 
   return (
-    <div className="bg-white dark:bg-gray-800 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 p-8">
-      <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-8">Analytics Overview</h3>
+    <div className="rounded-2xl bg-white/50 dark:bg-gray-800/50 backdrop-blur-xl border border-gray-200/50 dark:border-gray-700/50 shadow-2xl p-8 hover:shadow-3xl transition-all duration-500">
+      <h3 className="text-2xl font-black text-gray-950 dark:text-white mb-10 tracking-tight">Analytics Overview</h3>
 
       <div className="mb-12">
         <div className="flex items-center justify-between mb-6">

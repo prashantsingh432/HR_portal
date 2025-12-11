@@ -19,15 +19,15 @@ export default function Sidebar({ currentPage, onPageChange }: SidebarProps) {
   ];
 
   return (
-    <aside className="w-64 bg-white dark:bg-gray-900 border-r border-gray-200 dark:border-gray-800 shadow-lg flex flex-col h-screen">
-      <div className="p-6 border-b border-gray-100 dark:border-gray-800">
+    <aside className="w-64 bg-white/80 dark:bg-gray-900/80 backdrop-blur-xl border-r border-gray-200/50 dark:border-gray-800/50 shadow-2xl flex flex-col h-screen">
+      <div className="p-6 border-b border-gray-100/50 dark:border-gray-800/50">
         <div className="flex items-center gap-3 mb-2">
-          <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center text-2xl">
+          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-purple-600 flex items-center justify-center text-2xl shadow-lg shadow-blue-500/30">
             🏢
           </div>
           <div>
-            <h1 className="text-lg font-bold text-gray-900 dark:text-white">HR Portal</h1>
-            <p className="text-xs text-gray-500 dark:text-gray-400">v1.0</p>
+            <h1 className="text-lg font-black text-gray-950 dark:text-white tracking-tight">HR Portal</h1>
+            <p className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-widest">v1.0</p>
           </div>
         </div>
       </div>
