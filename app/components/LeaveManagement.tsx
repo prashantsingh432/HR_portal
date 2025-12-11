@@ -68,6 +68,8 @@ export default function LeaveManagement() {
   ]);
 
   const [filter, setFilter] = useState<'all' | 'pending' | 'approved' | 'rejected'>('all');
+  const [selectedRequest, setSelectedRequest] = useState<number | null>(null);
+  const [approvalComment, setApprovalComment] = useState<string>('');
 
   const filteredRequests = leaveRequests.filter(req =>
     filter === 'all' ? true : req.status === filter
@@ -175,10 +177,16 @@ export default function LeaveManagement() {
 
             {request.status === 'pending' && (
               <div className="flex gap-3 pt-4 border-t border-gray-200 dark:border-gray-700">
-                <button className="flex-1 px-4 py-2 bg-green-600 text-white rounded-lg font-medium hover:bg-green-700 transition-colors">
+                <button
+                  onClick={() => setSelectedRequest(request.id)}
+                  className="flex-1 px-4 py-2 bg-green-600 text-white rounded-lg font-medium hover:bg-green-700 transition-colors"
+                >
                   Approve
                 </button>
-                <button className="flex-1 px-4 py-2 bg-red-600 text-white rounded-lg font-medium hover:bg-red-700 transition-colors">
+                <button
+                  onClick={() => setSelectedRequest(request.id)}
+                  className="flex-1 px-4 py-2 bg-red-600 text-white rounded-lg font-medium hover:bg-red-700 transition-colors"
+                >
                   Reject
                 </button>
               </div>
@@ -190,6 +198,45 @@ export default function LeaveManagement() {
       {filteredRequests.length === 0 && (
         <div className="text-center py-12">
           <p className="text-gray-500 dark:text-gray-400">No leave requests found.</p>
+        </div>
+      )}
+
+      {selectedRequest && (
+        <div className="fixed inset-0 bg-black/50 dark:bg-black/70 flex items-center justify-center z-50 p-4">
+          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-lg max-w-md w-full p-6">
+            <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">
+              Action Required
+            </h3>
+
+            <p className="text-gray-600 dark:text-gray-400 mb-4">
+              Please provide additional comments for this leave request approval/rejection.
+            </p>
+
+            <textarea
+              value={approvalComment}
+              onChange={(e) => setApprovalComment(e.target.value)}
+              placeholder="Enter your comments here... (optional)"
+              className="w-full px-4 py-3 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none h-24 mb-4"
+            />
+
+            <div className="flex gap-3">
+              <button
+                onClick={() => {
+                  setApprovalComment('');
+                  setSelectedRequest(null);
+                }}
+                className="flex-1 px-4 py-2 bg-gray-200 dark:bg-gray-700 text-gray-900 dark:text-white rounded-lg font-medium hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors"
+              >
+                Cancel
+              </button>
+              <button className="flex-1 px-4 py-2 bg-green-600 text-white rounded-lg font-medium hover:bg-green-700 transition-colors">
+                Approve
+              </button>
+              <button className="flex-1 px-4 py-2 bg-red-600 text-white rounded-lg font-medium hover:bg-red-700 transition-colors">
+                Reject
+              </button>
+            </div>
+          </div>
         </div>
       )}
     </div>

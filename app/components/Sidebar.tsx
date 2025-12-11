@@ -1,6 +1,6 @@
 import React from 'react';
 
-type Page = 'dashboard' | 'employees' | 'leave' | 'performance';
+type Page = 'dashboard' | 'employees' | 'leave' | 'performance' | 'attendance' | 'org-chart' | 'reports';
 
 interface SidebarProps {
   currentPage: Page;
@@ -11,8 +11,11 @@ export default function Sidebar({ currentPage, onPageChange }: SidebarProps) {
   const menuItems = [
     { id: 'dashboard', label: 'Dashboard', icon: '📊' },
     { id: 'employees', label: 'Employees', icon: '👥' },
+    { id: 'org-chart', label: 'Organization', icon: '🏛️' },
+    { id: 'attendance', label: 'Attendance', icon: '📍' },
     { id: 'leave', label: 'Leave Management', icon: '📅' },
     { id: 'performance', label: 'Performance', icon: '⭐' },
+    { id: 'reports', label: 'Reports', icon: '📈' },
   ];
 
   return (
